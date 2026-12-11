@@ -105,6 +105,8 @@ its own login (`glab auth status`).
 The file is created mode 600 and the token is masked on the Settings page. Never print the token,
 never copy it into another file, and never commit the file.
 
+`label:` is the name of this plugin's menu button on a site row, instead of the provider's: one string, or one per language. Empty keeps the provider's name.
+
 ## Read a project from a terminal
 
 All of these only read. Run them in the project, or add `--repo <group>/<name>` from anywhere.
