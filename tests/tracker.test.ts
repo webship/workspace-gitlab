@@ -170,7 +170,7 @@ test('http for a local instance: every URL the plugin builds follows the scheme 
   const { api, calls } = fakeApi(root, { host: '127.0.0.1:8929', scheme: 'http', token: TOKEN });
   const forge = gitlabProvider(api);
   const repo = forge.repoOf('http://127.0.0.1:8929/proof/tracker-proof.git', 'origin');
-  assert.deepStrictEqual(repo, { path: 'proof/tracker-proof', web: 'http://127.0.0.1:8929/proof/tracker-proof', remote: 'origin' });
+  assert.deepStrictEqual(repo, { path: 'proof/tracker-proof', web: 'http://127.0.0.1:8929/proof/tracker-proof', remote: 'origin', host: '127.0.0.1:8929' });
   const t = gitlabTracker(api, forge);
   assert.deepStrictEqual(t.parseScope('proof/tracker-proof'), { id: 'proof/tracker-proof', name: 'proof/tracker-proof', web: 'http://127.0.0.1:8929/proof/tracker-proof' });
   await t.list(t.parseScope('proof/tracker-proof')!, { view: 'open', limit: 1 });

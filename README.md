@@ -6,7 +6,7 @@ merge requests, open one from the current branch, copy the clone URL), the repos
 card, "Clone a repository" when a new folder is made, and the credential the dashboard uses for the
 host. A provider of [`@webship.co/workspace-forge`](https://github.com/webship/workspace-forge).
 
-The lists come from the GitLab REST API (`/api/v4/projects/<path>/issues`, `/merge_requests`) with the token as `PRIVATE-TOKEN`, so they work with or without `glab`; a merge request from the current branch is `glab mr create --fill` in a terminal in the project (glab reads `GITLAB_HOST` and `GITLAB_TOKEN`). The host is a setting: git.drupalcode.org by default, which is where the Webship projects live, and the old `git.drupal` block of settings.yml is carried into the plugin's file on install.
+The lists come from the GitLab REST API (`/api/v4/projects/<path>/issues`, `/merge_requests`) with the token as `PRIVATE-TOKEN`, so they work with or without `glab`; a merge request from the current branch is `glab mr create --fill` in a terminal in the project (glab reads `GITLAB_HOST` and `GITLAB_TOKEN`). The hosts are a setting, `hosts:`: git.drupalcode.org (where the Webship projects live) and gitlab.com by default, and a project is matched at whichever its remote points to, with the token of that host only (`token:` for the first, `tokens:` by host for the others). A row whose remote is on a GitLab host that is not listed says which host to add. The work items use the first host. The older `host:` is read as a list of one, and the old `git.drupal` block of settings.yml is carried into the plugin's file on install.
 
 ## The issues as work items
 
