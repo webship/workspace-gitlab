@@ -35,7 +35,8 @@ and the same path ending in `/merge_requests`, with the token as the `PRIVATE-TO
 one is set. Only opening a merge request from the branch runs `glab`.
 
 No menu on a project means one of: the project has no `.git` of its own, none of its remotes is on
-the host in `host:`, or the plugin is not activated and installed.
+a host in `hosts:`, or the plugin is not activated and installed. A row whose remote is on a GitLab
+host that `hosts:` does not list says so: `<host>: not in GitLab hosts`, with the host to add.
 
 ```bash
 cd ~/workspace/<folder>/<project>
@@ -87,15 +88,17 @@ The same four steps are buttons on the page Settings → Plugins of the dashboar
 
 | Key | What it is |
 | --- | --- |
-| `host:` | The GitLab instance: `git.drupalcode.org` (the default), `gitlab.com`, or your own. The menu is drawn for remotes on this host. |
+| `hosts:` | The GitLab instances, a list: `git.drupalcode.org` and `gitlab.com` by default, and your own. The menu is drawn for remotes on any of them; the first is the one the work items use. The older single-host setting is read as a list of one. |
 | `username:` | The account name that GitLab knows the person by. |
 | `email:` | The address commits pushed there carry. |
-| `token:` | A personal access token with `read_api`; `api` for merge requests from the dashboard. |
+| `token:` | The first host's personal access token with `read_api`; `api` for merge requests from the dashboard. Never sent to another host. |
+| `tokens:` | The tokens of the other hosts, by host (`gitlab.com: <token>`). Each is sent only to its host. |
 | `scheme:` | `https`, or `http` for a GitLab of your own served without TLS on a local address. Every URL the plugin builds uses it. |
 | `tracker:` | The issues as work items (`@webship.co/workspace-tracker`): `allow_writes` (off by default: nothing is written to GitLab), `max_agents`, `default_scope`, `scopes`, `work_in` (`branch` or `worktree`), `sandbox` (`required` by default), `network_domains`, `allow_web`, `comments_from`, `outsider_items`, `draft`. |
 
-With a token, a command the dashboard starts gets it as `GITLAB_TOKEN`, with `GITLAB_HOST` set to
-`host:`, which is what `glab` reads. With no token the lists still answer for a public project and
+With a token, a command the dashboard starts gets the first host's as `GITLAB_TOKEN`, with
+`GITLAB_HOST` set to that host, which is what `glab` reads; a merge request on another host leaves
+that token out of `glab`. With no token the lists still answer for a public project and
 say "no credential"; a private project answers nothing. In a terminal on the machine `glab` uses
 its own login (`glab auth status`).
 
@@ -139,8 +142,8 @@ list — hand over to the agent `gitlab-issue-mr-worker`, or start a session wit
 
 ## Traps
 
-- **One plugin, one host.** A project on `gitlab.com` gets no menu while `host:` is
-  `git.drupalcode.org`, and the other way round.
+- **A host that is not listed.** A project on a GitLab host that `hosts:` does not list gets no menu;
+  its row says `<host>: not in GitLab hosts`. Add the host to `hosts:` (and its token to `tokens:`).
 - **`glab` is signed in on another host**: `glab auth status --hostname <host>` says so. The lists
   of the dashboard do not depend on it; opening a merge request does.
 - **`glab issue view <number> --comments` answers 401 on a public project** when `glab` is not

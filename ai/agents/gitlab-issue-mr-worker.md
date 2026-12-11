@@ -24,7 +24,7 @@ before and after it.
 ```bash
 cd ~/workspace
 bash core/scripts/plugins.sh --check gitlab        # glab: found, with its version, or missing, with how to install it
-grep -E '^host:' core/config/plugin.gitlab.settings.yml      # the instance the plugin works with
+grep -A4 -E '^hosts?:' core/config/plugin.gitlab.settings.yml   # the instances the plugin works with
 glab auth status --hostname <host>                 # is glab signed in there?
 cd ~/workspace/<folder>/<project>
 git remote get-url origin                          # must be on that host

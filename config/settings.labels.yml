@@ -1,7 +1,7 @@
 # Labels for core/config/plugin.gitlab.settings.yml, merged into the Settings page.
-host:
-  label: Host
-  info: 'The GitLab instance: git.drupalcode.org (drupal.org''s), gitlab.com, or your own.'
+hosts:
+  label: Hosts
+  info: 'The GitLab instances, one per line: git.drupalcode.org (drupal.org''s), gitlab.com, your own. A project is matched at whichever its remote points to; the first is the one the work items use.'
 username:
   label: Username
   info: 'The account name that GitLab knows you by.'
@@ -9,8 +9,11 @@ email:
   label: Commit email
   info: 'The address commits pushed there carry. Blank falls back to contributor.email.'
 token:
-  label: Token
-  info: 'A personal access token (Preferences → Access tokens) with read_api; api for merge requests from the dashboard. Read by glab as GITLAB_TOKEN.'
+  label: Token (the first host)
+  info: 'The first host''s personal access token (Preferences → Access tokens) with read_api; api for merge requests from the dashboard. Read by glab as GITLAB_TOKEN. Never sent to another host.'
+tokens:
+  label: Tokens of the other hosts
+  info: 'A map of host → personal access token, one line per host (gitlab.com: <token>). Each token is sent only to its host.'
 scheme:
   label: Protocol
   info: 'https, or http for a GitLab of your own served without TLS on a local address (http://127.0.0.1:8929). Every URL the plugin builds uses it.'
