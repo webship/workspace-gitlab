@@ -99,3 +99,7 @@ After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-a
 The name of this plugin's menu button can be the owner's: `label` in its settings, one string or one per language (`label: { en: Acme Cloud, ar: … }`); empty keeps the provider's name.
 
 The words for its items can be the owner's: `labels` (`item`, `items`) in its settings, each one string or one per language (`item: { en: request, ar: … }`); empty keeps the provider's words.
+
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
