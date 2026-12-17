@@ -1,5 +1,9 @@
 # @webship.co/workspace-gitlab
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-gitlab) · [GitHub](https://github.com/webship/workspace-gitlab) · [Issues](https://github.com/webship/workspace-gitlab/issues) · [Releases](https://github.com/webship/workspace-gitlab/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/gitlab) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 GitLab for the [Webship Workspace](https://github.com/webship/workspace) dashboard: the **GITLAB**
 menu on every project whose git remote is on GitLab (open the repository, the open issues and
 merge requests, open one from the current branch, copy the clone URL), the repository chip on the
@@ -32,15 +36,17 @@ The session holds no token and never pushes or posts. An issue opened, or last e
 analyze-only unless you confirm it by that name. **Do the work only on issues you trust.** The guards, the sandbox and
 every `tracker:` key are in the tracker's README.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-gitlab
+bash core/scripts/plugins.sh --require @webship.co/workspace-gitlab
 bash core/scripts/plugins.sh --activate gitlab --with-needs
 bash core/scripts/plugins.sh --install gitlab      # carries the git.drupal block of settings.yml into plugin.gitlab.settings.yml
 bash core/scripts/plugins.sh --configure gitlab
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require gitlab --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
